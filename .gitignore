@@ -1,0 +1,18 @@
+# Terraform state & cache (NEVER commit state or keys!)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Cloud credentials & secrets
+.aws/
+.env
+*.pem
+*.key
+
+# OS / IDE
+.DS_Store
+__pycache__/
+.vscode/
+.idea/

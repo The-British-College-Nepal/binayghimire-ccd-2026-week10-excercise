@@ -1,0 +1,39 @@
+name: "CCD Week 10: Terraform IaC on AWS EC2"
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grade_and_advance:
+    if: ${{ !github.event.repository.is_template }}
+    name: "Validate Terraform & Advance Step"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.9.0'
+          terraform_wrapper: false
+
+      - name: Run Evaluator & Step Tracker
+        run: |
+          chmod +x .github/scripts/check_progress.sh
+          ./.github/scripts/check_progress.sh
