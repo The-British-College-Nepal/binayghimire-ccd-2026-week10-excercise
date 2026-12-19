@@ -37,3 +37,14 @@ resource "aws_security_group" "web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+resource "aws_instance" "web_server" {
+  ami                    = data.aws_ami.ubuntu.id
+  instance_type          = var.instance_type
+  vpc_security_group_ids = [aws_security_group.web_sg.id]
+  user_data              = file("${path.module}/user_data.sh")
+
+  tags = {
+    Name = "${var.student_name}-ccd-week10-web"
+  }
+}
